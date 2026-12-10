@@ -1,0 +1,222 @@
+/*
+   code by:
+   █▀█ █▀█ █▀█ █▀▀ ▀█▀ █▀█ █▀█ █▀█ █▄ █ █
+   █▀▀ █▀▄ █▄█ ▀▀█  █  █▄█ █▀▄ █▄█ █ ▀█ █`);
+
+Цвета:
+#1B2B40
+#294D73
+#1572B6
+#66B9FF
+#C2E4FF
+#EEF7FF
+*/
+
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+header { /* оформление хеадера */
+   background-color: #1572B6;
+   height: 100px;
+
+   display: flex; 
+   justify-content: center; 
+   align-items: center;
+
+   flex-direction: column;
+   gap: 8px;
+}
+
+header h1 { /* оформление h1 в хеадере*/
+    font-size: 32px;
+    color: white;
+}
+
+header h2 { /* тоже самое, только для h2*/
+    font-size: 18px;
+    color: #1B2B40;
+}
+
+body { /* Боди */
+    text-align: center;
+    background-color: #C2E4FF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { /* Основная область карточек */ 
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 15px;
+    flex: 1;
+    width: 100%;
+}
+
+.box { /* Бокс, оформление карточек, если хочешь чет сделать, лучше сделай второй бокс*/
+    background-color: #EEF7FF;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-left: 4px solid #1572B6;
+    text-align: left;
+}
+
+.box p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.box p {
+   font-size: 18px;
+   line-height: 1.6;
+}
+
+.box pre {
+    background-color: #1B2B40;
+    color: #C2E4FF;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow-x: auto;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.box code {
+    font-family: monospace;
+}
+
+.box ul,
+.box ol {
+    padding-left: 25px;
+    margin: 15px 0;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.box img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+.box li {
+    margin-bottom: 8px;
+}
+.description {
+    flex: 1;
+    min-width: 0;
+}
+
+.description p {
+    margin-bottom: 10px;
+}
+
+.content img {
+    width: 40%;
+    height: auto;
+    border-radius: 10px;
+}
+
+footer {
+    background-color: #1B2B40;
+    color: #C2E4FF;
+    padding: 25px;
+}
+
+.footer-name,
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-name {
+    border-bottom: 1px solid #294D73;
+    padding-bottom: 15px;
+    justify-content: center;
+}
+
+.footer-bottom {
+    padding-top: 15px;
+    font-size: 14px;
+}
+
+footer a {
+    display: inline-block;
+    color: #C2E4FF;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid #1572B6;
+    transition: 0.2s;
+}
+
+.home {
+    background-color: #294D73;
+}
+
+.next {
+    background-color: #1572B6;
+    color: white;
+}
+
+footer a:hover {
+    background-color: #66B9FF;
+    color: #1B2B40;
+}
+
+/* Адаптация под телефоны */
+@media (max-width: 768px) {
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .box {
+        padding: 15px;
+    }
+
+    @media (max-width: 768px) {
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .box {
+        padding: 15px;
+    }
+
+    .box h3 {
+        font-size: 20px;
+    }
+
+    .box p,
+    .box ul,
+    .box ol {
+        font-size: 16px;
+    }
+
+    .box pre {
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}
