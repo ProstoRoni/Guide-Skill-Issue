@@ -1,29 +1,54 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guide Skill Issue</title>
+    <title>SUPER PROJECT</title>
     <link rel="stylesheet" href="swag.css">
 </head>
 <body>
-    
-    <header>
-        <h1>Skill Issue</h1>
-        <h2>Гайд на веб-разработку</h2>
+    <header class="header">
+        <div class="header__item">
+            <h1 class="zagolovok">SKILL ISSUE</h1>
+            <div class="navigation">
+                <p class="navigation__item">CSS</p>
+                <p>HTML</p>
+                <p>TEST</p>
+            </div>
+        </div>
     </header>
+    <div class="cards">
+        <div class="card-1 card">
+            <!-- Обертка для текста (слева) -->
+            <div class="card-content">
+                <h1 class="card-title">HTML</h1>
+                <p class="card-text">Краткий курс по HTML</p>
+            </div>
+            <!-- Кнопка (справа) -->
+            <button onclick="window.location.href='./html/guide-html.html';" class="card-btn">Посмотреть гайд</button>
+        </div>
 
-    <main>
-        <a href="html/guide-html.html">HTML</a> <br>
-        <a href="css/guide-css.html">CSS</a> <br>
-        <a href="test/TEST-PAGES.html">test</a> <br>
-    </main>
+        <div class="card-2 card">
+            <div class="card-content">
+                <h1 class="card-title">CSS</h1>
+                <p class="card-text">Краткий курс по CSS</p>
+            </div>
+            <button onclick="window.location.href='./css/guide-css.html';" class="card-btn">Посмотреть гайд</button>
+        </div>
 
-    <footer>
-        <a href="https://github.com/ProstoRoni/Guide-Skill-Issue">github project</a>
-        <br>
-        <h5>end</h5>
-    </footer>
-
+        <div class="card-3 card">
+            <div class="card-content">
+                <h1 class="card-title">TEST</h1>
+                <p class="card-text">Итоговый проверочный тест</p>
+            </div>
+            <button onclick="window.location.href='./test/TEST-PAGES.html';" class="card-btn" >Пройти тест</button>
+        </div>
+    </div>
 </body>
 </html>
+<!-- Цвета:
+#27323E
+#4B5D70
+#778CA4
+#A3B5C7
+#D5DBE2 -->

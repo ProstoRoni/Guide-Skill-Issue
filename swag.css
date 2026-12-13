@@ -1,13 +1,212 @@
-/*
-   code by:
-   █▀█ █▀█ █▀█ █▀▀ ▀█▀ █▀█ █▀█ █▀█ █▄ █ █
-   █▀▀ █▀▄ █▄█ ▀▀█  █  █▄█ █▀▄ █▄█ █ ▀█ █`);
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 1000;
+}
 
-Цвета:
-#27323E
-#4B5D70
-#778CA4
-#A3B5C7
-#D5DBE2
-#F3F6F9
-*/
+body {
+    margin: 0;
+    background-image: url(https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%28Windows_XP%29.png);
+    background-size: cover;
+    background-attachment: fixed; /* Чтобы фон не уезжал при скролле */
+}
+
+/* --- Шапка (оставил почти как у вас) --- */
+.header {
+    height: 200px;
+    background-color: #27323E;
+    border-bottom: 2px solid black;
+    color: aliceblue;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.header__item{
+
+}
+
+.zagolovok {
+    margin: 0;
+    text-align: center;
+    font-size: 40px;
+}
+
+p{
+    margin-top: 10px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 0px;
+    font-size: 20px;
+    margin: 0;
+}
+
+/* --- Карточки (ваша структура) --- */
+.cards {
+
+}
+
+/* Общий класс для всех карточек, чтобы не дублировать код */
+.card {
+    height: 400px;
+    width: 100vw;
+    border-bottom: solid black;
+    padding: 60px 100px; /* Отступы внутри карточки, чтобы текст не прилипал к краям */
+    box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
+
+    /* ВОТ ГЛАВНОЕ: выстраиваем контент и кнопку в ряд */
+    display: flex;
+    justify-content: space-between; /* Текст налево, кнопка направо */
+    align-items: center; /* Выравниваем по центру по вертикали */
+}
+
+/* Цвета ваших карточек */
+.card-1 { background-color: #4B5D70; }
+.card-2 { background-color: #A3B5C7; }
+.card-3 { background-color: #D5DBE2; }
+
+/* --- Внутренности карточки (как на 1 фото) --- */
+.card-content {
+    display: flex;
+    flex-direction: column; /* Заголовок над текстом */
+    gap: 10px; /* Отступ между заголовком и текстом */
+    padding-left: 50px;
+
+}
+
+.card-title {
+    margin: 0;
+    font-size: 65px; /* Размер заголовка */
+}
+
+.card-text {
+    margin: 0;
+    font-size: 18px;
+    font-weight: normal; /* Текст лучше сделать чуть тоньше заголовка */
+}
+
+/* --- Кнопка --- */
+.card-btn {
+    padding: 15px 30px;
+    font-size: 28px;
+    font-weight: bold;
+    background-color: #27323E; /* Цвет как у шапки */
+    color: white;
+    border: 2px solid black;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card-btn:hover {
+    background-color: #4B5D70; /* Меняет цвет при наведении */
+}
+
+.card-title{
+
+}
+
+
+/* --- 1. Планшеты и небольшие ноутбуки (до 1024px) --- */
+@media (max-width: 1024px) {
+    .card {
+        padding: 40px 60px; /* Уменьшаем отступы */
+    }
+
+    .card-title {
+        font-size: 50px;
+    }
+
+    .card-btn {
+        font-size: 22px;
+        padding: 12px 25px;
+    }
+}
+
+/* --- 2. Стандартные телефоны (до 768px, например iPhone 14, Samsung Galaxy) --- */
+@media (max-width: 768px) {
+    /* Шапка */
+    .header {
+        height: auto;
+        padding: 30px 20px;
+    }
+
+    .zagolovok {
+        font-size: 28px;
+    }
+
+    .navigation {
+        font-size: 16px;
+        gap: 20px;
+    }
+
+    /* Карточки */
+    .card {
+        height: auto; /* Убираем фиксированную высоту, чтобы контент не обрезался */
+        width: 100%; /* Убираем 100vw, чтобы избежать горизонтального скролла */
+        min-height: 300px;
+        padding: 30px 20px;
+
+        /* МЕНЯЕМ НАПРАВЛЕНИЕ: ставим кнопку под текстом */
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start; /* Текст и кнопка прижаты к левому краю */
+        gap: 25px; /* Отступ между текстом и кнопкой */
+    }
+
+    .card-content {
+        padding-left: 0; /* Убираем сдвиг влево */
+    }
+
+    .card-title {
+        font-size: 36px; /* Значительно уменьшаем заголовок */
+    }
+
+    .card-text {
+        font-size: 16px;
+    }
+
+    .card-btn {
+        font-size: 18px;
+        padding: 12px 20px;
+        width: 100%; /* Кнопка растягивается на всю ширину (удобно для пальцев) */
+        text-align: center;
+    }
+}
+
+/* --- 3. Маленькие телефоны (до 480px, например iPhone SE, старые Android) --- */
+@media (max-width: 480px) {
+    .header {
+        padding: 20px 15px;
+    }
+
+    .zagolovok {
+        font-size: 22px;
+    }
+
+    .navigation {
+        font-size: 14px;
+        gap: 10px;
+        flex-wrap: wrap; /* Если не влезут в строку — перенесутся */
+    }
+
+    .card {
+        padding: 25px 15px;
+        min-height: 250px;
+        gap: 15px;
+    }
+
+    .card-title {
+        font-size: 28px;
+    }
+
+    .card-text {
+        font-size: 14px;
+    }
+
+    .card-btn {
+        font-size: 16px;
+        padding: 10px 15px;
+    }
+}
