@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+<!--   Code by: ProstoRoni   -->
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GSI * Guid HTML</title>
+    <title>Гайд по HTML — Skill Issue</title>
     <link rel="stylesheet" href="swag-html.css">
 </head>
 <body>
@@ -12,30 +13,181 @@
         <h2>Skill Issue</h2>
     </header>
 
-<main> <!-- ТУТ ТВОЯ ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
+    <main>
+        <nav class="guide-contents" aria-labelledby="contents">
+            <h2 id="contents">Оглавление</h2>
+            <ul>
+                <li><a href="#intro">HTML. С чего начать?</a></li>
+                <li><a href="#setup">01. Подготовка к работе</a></li>
+                <li><a href="#document">02. Структура HTML-документа</a></li>
+                <li><a href="#text">03. Заголовки и текст</a></li>
+                <li><a href="#images">04. Изображения</a></li>
+                <li><a href="#links">05. Ссылки</a></li>
+                <li><a href="#containers">06. Контейнеры и классы</a></li>
+                <li><a href="#lists">07. Списки</a></li>
+                <li><a href="#controls">08. Кнопки и поля ввода</a></li>
+                <li><a href="#page-structure">09. Структура сайта</a></li>
+            </ul>
+        </nav>
 
-    <!-- Чтобы показать пользователю тег <h1>, необходимо написать: -->
-    <!-- <code>&lt;h1&gt;</code> -->
-    <!-- Иначе браузер попытается создать заголовок вместо отображения примера. -->
-<div class="box">
-    <h3>Название главы</h3>
+        <div class="box">
+            <h2 id="intro" tabindex="-1">HTML. С чего начать?</h2>
+            <p>Представь простую страницу: сверху заголовок, под ним картинка и пара строк текста. HTML помогает объяснить браузеру, где что находится. Например, строка <code>&lt;h1&gt;Мой сайт&lt;/h1&gt;</code> говорит браузеру, что «Мой сайт» - главный заголовок страницы.</p>
+        </div>
 
-    <p>Основной текст</p>
+        <div class="box">
+            <h2 id="setup" tabindex="-1">01. Подготовка к работе</h2>
+            <p>Создай папку для сайта и открой её в редакторе кода, например в Visual Studio Code. Да хоть в Блокноте можешь писать. Главное, чтобы файл назывался <code>index.html</code>, а не <code>index.html.txt</code>. Блокнот иногда добавляет <code>.txt</code> от себя. Сохрани файл в папке сайта.</p>
+            <p>Чтобы увидеть результат, открой <code>index.html</code> в браузере. После каждого изменения сохрани файл и обнови страницу. Если хочется, чтобы она обновлялась сама, можно поставить расширение Live Server.</p>
+        </div>
 
-    <p>Дополнительный абзац</p>
+        <div class="box">
+            <h2 id="document" tabindex="-1">02. Структура HTML-документа</h2>
+            <p>Добавь в <code>index.html</code> этот код:</p>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Мой первый сайт&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Мой первый сайт&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p>Пока достаточно ориентироваться в этих строках:</p>
+            <ul>
+                <li><code>&lt;!DOCTYPE html&gt;</code> в начале файла говорит браузеру, что страницу нужно показывать в стандартном режиме.</li>
+                <li><code>&lt;html lang="ru"&gt;</code> задаёт язык страницы. <code>ru</code> означает русский.</li>
+                <li>В <code>&lt;head&gt;</code> лежат настройки. Строка с <code>charset</code> помогает браузеру правильно прочитать буквы, а строка с <code>viewport</code> помогает странице подстроиться под ширину экрана.</li>
+                <li>Текст внутри <code>&lt;title&gt;</code> появится на вкладке браузера.</li>
+                <li>Внутри <code>&lt;body&gt;</code> находится то, что видно на самой странице. Сюда будем добавлять примеры дальше.</li>
+            </ul>
+            <p>Сохрани файл и открой его. На вкладке и на странице сейчас написано одно и то же. Попробуй поменять текст только внутри <code>&lt;h1&gt;</code> и посмотри, где он изменится.</p>
+        </div>
 
-    <pre><code>Пример кода</code></pre>
+        <div class="box">
+            <h2 id="text" tabindex="-1">03. Заголовки и текст</h2>
+            <p>Посмотрим на ту же строку ещё раз:</p>
+            <pre><code>&lt;h1&gt;Мой первый сайт&lt;/h1&gt;</code></pre>
+            <p><code>&lt;h1&gt;</code> и <code>&lt;/h1&gt;</code> называются тегами. Первый открывает заголовок, второй закрывает его. Косая черта в закрывающем теге показывает, где заголовок заканчивается. Вся строка вместе с текстом - это HTML-элемент.</p>
+            <p>В HTML есть шесть уровней заголовков, от <code>&lt;h1&gt;</code> до <code>&lt;h6&gt;</code>. Представь оглавление: <code>&lt;h1&gt;</code> - название страницы, <code>&lt;h2&gt;</code> - название раздела, <code>&lt;h3&gt;</code> - название части внутри этого раздела. А для обычного абзаца есть <code>&lt;p&gt;</code>.</p>
+            <pre><code>&lt;h1&gt;Мой первый сайт&lt;/h1&gt;
+&lt;h2&gt;Способности новичка&lt;/h2&gt;
+&lt;h3&gt;Эксперт по кнопке «Обновить»&lt;/h3&gt;
+&lt;p&gt;Обновил страницу пять раз. Потом вспомнил, что надо сохранить файл.&lt;/p&gt;</code></pre>
+            <p><code>&lt;strong&gt;</code> помогает отметить важные слова. Браузер обычно показывает их жирным. <code>&lt;em&gt;</code> ставит ударение на слове, как если бы ты выделил его голосом. Обычно оно выглядит как курсив.</p>
+            <pre><code>&lt;p&gt;&lt;strong&gt;Важно:&lt;/strong&gt; сохрани файл перед проверкой.&lt;/p&gt;
+&lt;p&gt;Я обновил страницу &lt;em&gt;пять&lt;/em&gt; раз.&lt;/p&gt;</code></pre>
+            <p>Ещё тебе могут встретиться <code>&lt;b&gt;</code> и <code>&lt;i&gt;</code>. Браузер тоже обычно показывает их жирным и курсивом соответственно, но смысл у них другой: <code>&lt;b&gt;</code> привлекает внимание к слову, а <code>&lt;i&gt;</code> часто используют, например, для термина.</p>
+        </div>
 
-    <p>Объяснение примера</p>
+        <div class="box">
+            <h2 id="images" tabindex="-1">04. Изображения</h2>
+            <p>Создай рядом с <code>index.html</code> папку <code>images</code> и положи в неё картинку, к примеру фото своей клавиатуры. Чтобы показать её на странице, добавь в <code>&lt;body&gt;</code>:</p>
+            <pre><code>&lt;img src="images/keyboard.png" alt="Клавиатура"&gt;</code></pre>
+            <p>Внутри тега есть дополнительные настройки. Их называют атрибутами.</p>
+            <ul>
+                <li><code>src</code> говорит браузеру, где искать картинку. Здесь он сначала зайдёт в папку <code>images</code>, а потом откроет <code>keyboard.png</code>. Подставь имя своего файла, если оно отличается.</li>
+                <li><code>alt</code> коротко описывает то, что на твоей картинке. Если она не загрузится, браузер может показать этот текст вместо неё. Людям, которые пользуются программой для чтения с экрана, она тоже прочитает описание.</li>
+            </ul>
+            <p>У <code>&lt;img&gt;</code> есть только один тег. Писать <code>&lt;/img&gt;</code> в конце не нужно.</p>
+        </div>
 
-    <ul>
-        <li>Первый пункт</li>
-        <li>Второй пункт</li>
-    </ul>
+        <div class="box">
+            <h2 id="links" tabindex="-1">05. Ссылки</h2>
+            <p>Ссылка состоит из текста, на который можно нажать, и адреса, куда она ведёт. Для ссылки нужен тег <code>&lt;a&gt;</code>. Адрес пишем в атрибуте <code>href</code>, а видимый текст кладём между тегами.</p>
+            <pre><code>&lt;a href="https://github.com"&gt;Открыть GitHub&lt;/a&gt;</code></pre>
+            <p>Можно перейти и на другую страницу своего сайта. Например, добавь эту ссылку в файл <code>about.html</code>, если он лежит рядом с <code>index.html</code>:</p>
+            <pre><code>&lt;a href="index.html"&gt;На главную&lt;/a&gt;</code></pre>
+        </div>
 
-    <img src="../image/example.png" alt="Пример">
-</div>
-</main> <!-- Конец рабочей области -->
+        <div class="box">
+            <h2 id="containers" tabindex="-1">06. Контейнеры и классы</h2>
+            <p>Представь <code>&lt;div&gt;</code> как коробку. В неё можно положить заголовок, абзац и картинку, чтобы потом оформить их как одну карточку.</p>
+            <pre><code>&lt;div class="box"&gt;
+    &lt;h2&gt;Эксперт по кнопке «Обновить»&lt;/h2&gt;
+    &lt;p&gt;Обновил страницу пять раз. Потом вспомнил, что надо сохранить файл.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><code>class="box"</code> даёт коробке имя, по которому мы найдём её в CSS. Один класс можно дать сразу нескольким карточкам. Тогда мы сможем оформить их все одним правилом. В CSS-гайде как раз будем работать с этой коробкой.</p>
+            <p>Есть ещё <code>id</code>. Представь его как адрес конкретного места на странице. Каждый <code>id</code> используют только один раз на странице. Например, ссылка ниже прокрутит страницу до заголовка с <code>id="skills"</code>.</p>
+            <pre><code>&lt;a href="#skills"&gt;К способностям&lt;/a&gt;
+&lt;h2 id="skills"&gt;Способности новичка&lt;/h2&gt;</code></pre>
+        </div>
+
+        <div class="box">
+            <h2 id="lists" tabindex="-1">07. Списки</h2>
+            <p>Если ты перечисляешь темы, можно сделать список с точками. Для него нужен <code>&lt;ul&gt;</code>.</p>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            <p>Если порядок важен, например в инструкции, возьми <code>&lt;ol&gt;</code>. Браузер сам пронумерует пункты.</p>
+            <pre><code>&lt;ol&gt;
+    &lt;li&gt;Создай HTML-файл.&lt;/li&gt;
+    &lt;li&gt;Добавь разметку.&lt;/li&gt;
+    &lt;li&gt;Открой страницу в браузере.&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            <p>В обоих списках <code>&lt;li&gt;</code> - один пункт. Попробуй добавить ещё один <code>&lt;li&gt;</code> в середину нумерованного списка и посмотри, как изменятся номера.</p>
+        </div>
+
+        <div class="box">
+            <h2 id="controls" tabindex="-1">08. Кнопки и поля ввода</h2>
+            <p>Допустим, ты хочешь спросить у посетителя имя. Понадобится поле, куда он сможет его вписать, и кнопка рядом.</p>
+            <pre><code>&lt;label for="name"&gt;Твоё имя&lt;/label&gt;
+&lt;input id="name" type="text" placeholder="Например, Саша"&gt;
+&lt;button type="button"&gt;Поздороваться&lt;/button&gt;</code></pre>
+            <ul>
+                <li><code>&lt;input&gt;</code> создаёт поле. <code>type="text"</code> значит, что туда можно ввести обычный текст.</li>
+                <li><code>&lt;label&gt;</code> показывает подпись к полю. Значения <code>for</code> у подписи и <code>id</code> у поля должны совпадать. Тогда при нажатии на подпись курсор попадёт в поле.</li>
+                <li><code>placeholder</code> показывает подсказку внутри пустого поля. Как только начнёшь печатать, подсказка исчезнет.</li>
+                <li><code>&lt;button&gt;</code> создаёт кнопку. Нажать на неё уже можно, а научить её показывать приветствие мы сможем позже с помощью JavaScript.</li>
+            </ul>
+        </div>
+
+        <div class="box">
+            <h2 id="page-structure" tabindex="-1">09. Структура сайта</h2>
+            <p>Когда на сайте становится много всего, его удобнее разбить на части. Для шапки, ссылок и основного текста в HTML есть отдельные теги.</p>
+            <ul>
+                <li><code>&lt;header&gt;</code> - шапка. Сюда можно положить название сайта.</li>
+                <li><code>&lt;nav&gt;</code> - навигация. Здесь обычно находятся основные ссылки.</li>
+                <li><code>&lt;main&gt;</code> - главная часть страницы. Например, на странице гайда здесь будет сам урок.</li>
+                <li><code>&lt;section&gt;</code> - раздел на одну тему. Например, «Обо мне» или «Мои работы».</li>
+                <li><code>&lt;footer&gt;</code> - нижняя часть страницы. Здесь можно указать автора.</li>
+            </ul>
+            <p>Посмотри, как это выглядит вместе. Вставь пример вместо содержимого <code>&lt;body&gt;</code>, чтобы проверить его целиком:</p>
+            <pre><code>&lt;header&gt;
+    &lt;h1&gt;Мой первый сайт&lt;/h1&gt;
+    &lt;nav&gt;
+        &lt;a href="#skills"&gt;К способностям&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;section id="skills"&gt;
+        &lt;h2&gt;Способности новичка&lt;/h2&gt;
+        &lt;div class="box"&gt;
+            &lt;h3&gt;Эксперт по кнопке «Обновить»&lt;/h3&gt;
+            &lt;p&gt;Обновил страницу пять раз. Потом вспомнил, что надо сохранить файл.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="box"&gt;
+            &lt;h3&gt;Поиск ошибок&lt;/h3&gt;
+            &lt;p&gt;Нашёл лишнюю кавычку. Она была на строке, которую я уже проверил три раза.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="box"&gt;
+            &lt;h3&gt;Стиль на минималках&lt;/h3&gt;
+            &lt;p&gt;Поменял цвет заголовка. Теперь это редизайн.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;Сделал Саша.&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+            <p>Замени имя и добавь свою способность. Можешь вставить в карточку картинку или список. Когда будешь готов, переходи к CSS-гайду: там зададим карточкам с классом <code>box</code> цвет, отступы и рамку.</p>
+        </div>
+    </main> <!-- Конец рабочей области -->
 
     <footer>
             <div class="footer-name">
@@ -43,8 +195,8 @@
     </div>
 
     <div class="footer-bottom">
-    <a class="home" href="../index.html">Главная.</a>
-    <a class="next" href="../css/guide-css.html">Перейти к CSS.</a>
+    <a class="home" href="../index.html">Главная</a>
+    <a class="next" href="../css/guide-css.html">Перейти к CSS</a>
     </div>
     </footer>
 </body>

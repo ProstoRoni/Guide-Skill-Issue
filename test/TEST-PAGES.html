@@ -1,24 +1,54 @@
 <!DOCTYPE html>
+<!--   Code by: ProstoRoni   -->
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SKI * TEST</title>
+    <title>Тест по HTML и CSS — Skill Issue</title>
     <link rel="stylesheet" href="swag-test.css">
+    <script src="quiz.js" defer></script>
 </head>
 <body>
+    <main class="web-quiz">
+        <header class="card-header">
+            <span class="brand">Skill Issue</span>
+            <a class="home" href="../index.html">← Главная</a>
+        </header>
 
-    <header>
+        <section class="intro" aria-labelledby="intro-title">
+            <div class="intro-content">
+                <h1 id="intro-title">Тест по HTML и CSS</h1>
+                <p>Проверь, как ты разбираешься в HTML-тегах и CSS-стилях.</p>
+                <p class="quiz-meta">10 вопросов · около 5 минут</p>
+                <button type="button">Начать тест →</button>
+            </div>
+            <img src="../image/quiz-computer.jpg" width="720" height="720" alt="">
+        </section>
 
-    </header>
+        <form class="quiz-content" hidden>
+            <div class="question-progress">
+                <p class="question-number"></p>
+                <progress aria-label="Пройдено вопросов" value="0"></progress>
+            </div>
+            <h2 id="question-title" tabindex="-1"></h2>
+            <pre><code></code></pre>
+            <fieldset class="answers" aria-labelledby="question-title"></fieldset>
+            <div class="quiz-actions">
+                <button type="submit" disabled>Дальше →</button>
+            </div>
+        </form>
 
-    <main>
-
+        <section class="quiz-content result" aria-labelledby="result-title" hidden>
+            <div class="result-header">
+                <h2 id="result-title" tabindex="-1" aria-describedby="result-rank"></h2>
+                <p id="result-rank" class="result-rank"></p>
+            </div>
+            <button type="button">Пройти ещё раз</button>
+            <details>
+                <summary>Разбор ответов</summary>
+                <ol></ol>
+            </details>
+        </section>
     </main>
-
-    <footer>
-
-    </footer>
-
 </body>
 </html>

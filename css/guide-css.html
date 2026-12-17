@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+<!--   Code by: ProstoRoni   -->
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GSI * Guid CSS</title>
+    <title>Гайд по CSS — Skill Issue</title>
     <link rel="stylesheet" href="swag-css.css">
 </head>
 <body>
@@ -12,30 +13,231 @@
         <h2>Skill Issue</h2>
     </header>
 
-<main> <!-- ТУТ ТВОЯ ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
+    <main>
+        <nav class="guide-contents" aria-labelledby="contents">
+            <h2 id="contents">Оглавление</h2>
+            <ul>
+                <li><a href="#connect">0. Подключение CSS</a></li>
+                <li><a href="#rules">1. Как работают стили?</a></li>
+                <li><a href="#properties">2. Базовые свойства</a></li>
+                <li><a href="#containers">3. Контейнеры</a></li>
+                <li><a href="#typography">4. Оформление текста</a></li>
+                <li><a href="#dimensions">5. Размеры</a></li>
+                <li><a href="#spacing">6. Отступы</a></li>
+                <li><a href="#decoration">7. Оформление элементов</a></li>
+                <li><a href="#layout">8. Расположение элементов</a></li>
+                <li><a href="#interaction">9. Интерактивность</a></li>
+                <li><a href="#responsive">10. Адаптация под телефоны</a></li>
+            </ul>
+        </nav>
 
-    <!-- Чтобы показать пользователю тег <h1>, необходимо написать: -->
-    <!-- <code>&lt;h1&gt;</code> -->
-    <!-- Иначе браузер попытается создать заголовок вместо отображения примера. -->
-<div class="box">
-    <h3>Название главы</h3>
+        <div class="box">
+            <h2 id="connect" tabindex="-1">0. Подключение CSS</h2>
+            <p>CSS отвечает за внешний вид страницы. Чтобы браузер применил стили, нужно указать, где лежит файл с ними.</p>
+            <p>Создай файл <code>style.css</code> рядом с HTML-файлом. Затем добавь эту строчку внутрь <code>&lt;head&gt;</code> в HTML:</p>
+            <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+            <p>В <code>href</code> мы указываем, где лежит файл. Если он в той же папке, достаточно написать его имя. <code>style.css</code> - распространённое название, но можно выбрать своё, например <code>main.css</code>. Тогда и в <code>href</code> нужно написать <code>main.css</code>.</p>
+        </div>
 
-    <p>Основной текст</p>
+        <div class="box">
+            <h2 id="rules" tabindex="-1">1. Как работают стили?</h2>
+            <p>Сначала выбираем, что на странице хотим изменить. Например, <code>body</code> - это часть HTML, в которой находится всё видимое содержимое страницы. После <code>body</code> ставим фигурные скобки <code>{ }</code> и внутри пишем, что хотим поменять.</p>
+            <pre><code>body {
+    background-color: lightblue;
+}</code></pre>
+            <p>Здесь <code>body</code> - селектор. Он говорит браузеру, к чему применить стиль. <code>background-color</code> - свойство, то есть что меняем. <code>lightblue</code> - значение, то есть какой цвет ставим. Между свойством и значением ставим двоеточие, а в конце - точку с запятой.</p>
+        </div>
 
-    <p>Дополнительный абзац</p>
+        <div class="box">
+            <h2 id="properties" tabindex="-1">2. Базовые свойства</h2>
+            <p>Допустим, ты хочешь сделать заголовки фиолетовым. Пишем <code>h1</code>, а внутри фигурных скобок задаём цвет текста через <code>color</code>.</p>
+            <pre><code>h1 {
+    color: purple;
+}</code></pre>
+            <p>Теперь фиолетовым станет текст во всех заголовках <code>&lt;h1&gt;</code> на странице. А <code>background-color</code> меняет цвет фона. Его можно задать всей странице через <code>body</code> или отдельному блоку, например карточке.</p>
+        </div>
 
-    <pre><code>Пример кода</code></pre>
+        <div class="box">
+            <h2 id="containers" tabindex="-1">3. Контейнеры</h2>
+            <p>Помнишь <code>div</code> и <code>class</code> из гайда по HTML? <code>div</code> - это как коробка, в которую можно положить текст и картинки. С помощью <code>class</code> мы даём этой коробке имя, чтобы потом выбрать её в CSS.</p>
+            <p>Допустим, в HTML мы создали контейнер с классом <code>box</code>:</p>
+            <pre><code>&lt;div class="box"&gt;
+    &lt;p&gt;Текст внутри коробки.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p>Чтобы оформить именно этот контейнер, в CSS нужно написать название его класса, поставив перед ним точку:</p>
+            <pre><code>.box {
+    background-color: purple;
+}</code></pre>
+            <p>Теперь фиолетовый фон будет применяться ко всем элементам с классом <code>box</code>.</p>
+            <p>А что, если мы хотим изменить цвет текста только внутри этого контейнера? Для этого после названия класса через пробел указываем нужный тег:</p>
+            <pre><code>.box p {
+    color: blue;
+}</code></pre>
+            <p>Пробел читается так: «найди все абзацы <code>p</code> внутри блока с классом <code>box</code>». Именно они станут синими.</p>
+        </div>
 
-    <p>Объяснение примера</p>
+        <div class="box">
+            <h2 id="typography" tabindex="-1">4. Оформление текста</h2>
+            <p>Присмотрись к тексту на нашем сайте. Где-то он расположен по центру, шрифт красивый (самый обычный), а если ты вообще шарящий, то заметишь и <strong class="lesson-size-example">размер самого текста</strong>! Всё это создаётся с помощью трёх свойств: <code>text-align</code>, <code>font-family</code> и <code>font-size</code>.</p>
+            <h3>text-align</h3>
+            <p>Начнём с <code>text-align</code>. Это свойство отвечает за то, где будет текст внутри блока: слева, справа или по центру.</p>
+            <pre><code>h1 {
+    text-align: center;
+}</code></pre>
+            <ul>
+                <li><code>left</code> - текст слева.</li>
+                <li><code>center</code> - текст по центру.</li>
+                <li><code>right</code> - текст справа.</li>
+            </ul>
+            <div class="lesson-alignment">
+                <p class="lesson-align-left">Текст слева</p>
+                <p class="lesson-align-center">Текст по центру</p>
+                <p class="lesson-align-right">Текст справа</p>
+            </div>
+            <h3>font-family</h3>
+            <p>Это свойство меняет шрифт. Например, для заголовков можно выбрать один шрифт, а для обычного текста - другой.</p>
+            <pre><code>p {
+    font-family: Arial, sans-serif;
+}</code></pre>
+            <p>Браузер попробует показать текст шрифтом Arial. Если Arial недоступен, он выберет доступный шрифт без засечек, то есть без маленьких штрихов на концах букв.</p>
+            <h3>font-size</h3>
+            <p>Ну и последнее свойство отвечает за размер текста. Для начала будем использовать пиксели (<code>px</code>).</p>
+            <pre><code>p {
+    font-size: 24px;
+}</code></pre>
+            <p>А теперь попробуем объединить все три свойства:</p>
+            <pre><code>h1 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+}</code></pre>
+            <p class="lesson-hello">Hello World</p>
+        </div>
 
-    <ul>
-        <li>Первый пункт</li>
-        <li>Второй пункт</li>
-    </ul>
+        <div class="box">
+            <h2 id="dimensions" tabindex="-1">5. Размеры</h2>
+            <p><code>width</code>, <code>height</code>, <code>max-width</code></p>
+            <p>Думаю, ты уже заметил, что не все элементы на нашем сайте одинакового размера. Картинки, контейнеры, кнопки - у всего есть своя ширина и высота.</p>
+            <p>Но как нам самим управлять их размерами? Для этого существуют три довольно простых свойства: <code>width</code>, <code>height</code> и <code>max-width</code>.</p>
+            <ul>
+                <li><code>width</code> - ширина элемента.</li>
+                <li><code>height</code> - высота элемента.</li>
+                <li><code>max-width</code> - максимальная ширина элемента.</li>
+            </ul>
+            <p>Казалось бы, ничего сложного, но именно от размеров элементов во многом зависит внешний вид нашего сайта.</p>
+            <h3>Высота и ширина</h3>
+            <p>Давай разберём ширину и высоту на примере картинки.</p>
+            <img class="lesson-dimensions" src="../image/размеры.svg" width="360" height="265" alt="Изображение шириной 1920 и высотой 1080 пикселей с соотношением сторон 16:9">
+            <p>На рисунке ширина картинки - 1920 пикселей, а высота - 1080. Это соотношение сторон 16:9.</p>
+            <p>Чтобы задать такие размеры элементу, достаточно написать:</p>
+            <pre><code>img {
+    width: 1920px;
+    height: 1080px;
+}</code></pre>
+            <p>Если поменять только одно из этих чисел, оставив второе как есть, картинка может растянуться. Например, круг на картинке может стать похож на овал.</p>
+            <p>Чтобы этого избежать, можно указать только ширину, а высоту оставить автоматической:</p>
+            <pre><code>img {
+    width: 500px;
+    height: auto;
+}</code></pre>
+            <p>В таком случае браузер сам рассчитает высоту картинки, сохранив её пропорции.</p>
+            <p>А максимальная ширина зачем?</p>
+            <p><code>max-width</code> задаёт предел ширины. Блок может стать уже, если места мало.</p>
+            <p>Допустим, мы хотим, чтобы наш контейнер занимал всю доступную ширину, но не превышал 1000 пикселей.</p>
+            <pre><code>.box {
+    width: 100%;
+    max-width: 1000px;
+}</code></pre>
+            <p>Таким образом, на компьютере контейнер не будет слишком большим, а на телефоне сможет уменьшиться под размер экрана.</p>
+            <p>Кстати, именно это свойство мы используем на нашем сайте, чтобы текст не растягивался на весь экран.</p>
+        </div>
 
-    <img src="../image/example.png" alt="Пример">
-</div>
-</main> <!-- Конец рабочей области -->
+        <div class="box">
+            <h2 id="spacing" tabindex="-1">6. Отступы</h2>
+            <p>Представь, что все элементы нашего сайта расположены вплотную друг к другу, а текст внутри контейнеров касается их краёв. Выглядело бы это, мягко говоря, не очень.</p>
+            <div class="lesson-spacing">
+                <p class="lesson-no-padding">Без внутреннего отступа</p>
+                <p>С внутренним отступом</p>
+            </div>
+            <p>Чтобы такого не происходило, в CSS существуют два свойства: <code>margin</code> и <code>padding</code>.</p>
+            <ul>
+                <li><code>padding</code> - внутренний отступ элемента.</li>
+                <li><code>margin</code> - внешний отступ элемента.</li>
+            </ul>
+            <p>Представь карточку с текстом. <code>padding</code> - это расстояние от текста до края карточки. <code>margin</code> - расстояние от края карточки до соседнего блока.</p>
+            <p>Попробуй добавить оба отступа к знакомой нам карточке с классом <code>box</code>:</p>
+            <pre><code>.box {
+    padding: 20px;
+    margin: 16px;
+}</code></pre>
+            <p>Теперь у текста внутри карточки появится 20 пикселей свободного места с каждой стороны. Снаружи у карточки появится отступ в 16 пикселей. Попробуй по очереди поставить <code>0</code> вместо каждого числа. Так проще увидеть, где исчезает свободное место.</p>
+        </div>
+
+        <div class="box">
+            <h2 id="decoration" tabindex="-1">7. Оформление элементов</h2>
+            <p><code>border</code>, <code>border-radius</code>, <code>box-shadow</code></p>
+            <p>Дальше разберём, как добавить карточке рамку, скруглить углы и сделать тень.</p>
+            <pre><code>.box {
+    border: 2px solid #a3b5c7;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #00000033;
+}</code></pre>
+            <ul>
+                <li><code>border</code> добавляет рамку. Здесь <code>2px</code> - её толщина, <code>solid</code> - сплошная линия, а <code>#a3b5c7</code> - цвет.</li>
+                <li><code>border-radius</code> скругляет углы. Увеличь число и посмотри, как изменится форма карточки.</li>
+                <li><code>box-shadow</code> добавляет тень. Первые два числа сдвигают её вправо и вниз. Здесь тень сдвинута только вниз на 4 пикселя. Третье число задаёт размытие, а <code>#00000033</code> - цвет полупрозрачной чёрной тени.</li>
+            </ul>
+        </div>
+
+        <div class="box">
+            <h2 id="layout" tabindex="-1">8. Расположение элементов</h2>
+            <p><code>display</code>, Flexbox, <code>gap</code></p>
+            <p>Допустим, у нас три карточки и хочется поставить их в один ряд. Сначала положим их в общий контейнер:</p>
+            <pre><code>&lt;div class="cards"&gt;
+    &lt;div class="box"&gt;HTML&lt;/div&gt;
+    &lt;div class="box"&gt;CSS&lt;/div&gt;
+    &lt;div class="box"&gt;JavaScript&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p>Теперь добавим <code>display: flex</code> общему контейнеру <code>cards</code>. Так браузер расставит его карточки в ряд.</p>
+            <pre><code>.cards {
+    display: flex;
+    gap: 16px;
+}
+
+.cards .box {
+    margin: 0;
+}</code></pre>
+            <p><code>gap</code> оставляет 16 пикселей между карточками. В этом примере мы убрали старый <code>margin</code> у карточек внутри <code>cards</code>, чтобы расстояние между ними задавалось через <code>gap</code>. Внутренний отступ <code>padding</code> у них остаётся.</p>
+        </div>
+
+        <div class="box">
+            <h2 id="interaction" tabindex="-1">9. Интерактивность</h2>
+            <p><code>:hover</code>, <code>transition</code></p>
+            <p>Наведи курсор на карточку. Что, если в этот момент сделать её рамку другого цвета? Для этого к селектору <code>.box</code> можно добавить <code>:hover</code>.</p>
+            <pre><code>.box {
+    transition: border-color 0.2s;
+}
+
+.box:hover {
+    border-color: #4b5d70;
+}</code></pre>
+            <p><code>.box:hover</code> срабатывает, пока курсор находится над карточкой. <code>transition</code> делает смену цвета плавной. Здесь она занимает <code>0.2s</code>, то есть 0,2 секунды. Мы записали переход в обычное правило <code>.box</code>, поэтому рамка плавно вернёт свой цвет, когда уберёшь курсор.</p>
+        </div>
+
+        <div class="box">
+            <h2 id="responsive" tabindex="-1">10. Адаптация под телефоны</h2>
+            <p><code>@media</code></p>
+            <p>На широком экране карточки могут стоять в ряд. На телефоне удобнее поставить их друг под другом. Для этого можно сказать браузеру применять отдельное правило, когда места по ширине мало.</p>
+            <p>Добавь этот код после обычного правила <code>.cards</code>:</p>
+            <pre><code>@media (max-width: 600px) {
+    .cards {
+        flex-direction: column;
+    }
+}</code></pre>
+            <p>Строка <code>@media (max-width: 600px)</code> читается так: «примени стили внутри, если ширина окна 600 пикселей или меньше». <code>flex-direction: column</code> ставит карточки в колонку.</p>
+            <p>Проверь сам: открой страницу в браузере и постепенно сужай окно. Пока окно широкое, карточки будут стоять в ряд. Как только ширина станет 600 пикселей или меньше, они встанут друг под другом.</p>
+        </div>
+    </main> <!-- Конец рабочей области -->
 
     <footer>
             <div class="footer-name">
@@ -43,8 +245,8 @@
     </div>
 
     <div class="footer-bottom">
-    <a class="home" href="../index.html">Главная.</a>
-    <a class="next" href="../test/TEST-PAGES.html">Перейти к тесту.</a>
+    <a class="home" href="../index.html">Главная</a>
+    <a class="next" href="../test/TEST-PAGES.html">Перейти к тесту</a>
     </div>
     </footer>
 </body>

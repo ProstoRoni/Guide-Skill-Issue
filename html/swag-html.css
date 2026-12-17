@@ -42,6 +42,9 @@ header h2 { /* тоже самое, только для h2*/
 }
 
 body { /* Боди */
+    --guide-contents-surface: #FFF3EE;
+    --guide-contents-border: #E5AF9E;
+    --guide-contents-highlight: #FFD0BF;
     text-align: center;
     background-color: #FFD0BF;
     min-height: 100vh;
@@ -191,16 +194,6 @@ footer a:hover {
         padding: 15px;
     }
 
-    @media (max-width: 768px) {
-    main {
-        margin: 20px auto;
-        padding: 0 12px;
-    }
-
-    .box {
-        padding: 15px;
-    }
-
     .box h3 {
         font-size: 20px;
     }
@@ -218,5 +211,62 @@ footer a:hover {
 
     header h1 {
         font-size: 26px;
+    }
+}
+
+/* Оглавление */
+.guide-contents {
+    padding: clamp(14px, 3vw, 24px);
+    margin-bottom: 20px;
+    border: 1px solid var(--guide-contents-border);
+    border-radius: 15px;
+    background: var(--guide-contents-surface);
+    text-align: left;
+}
+
+.guide-contents h2 {
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.guide-contents ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 4px 10px;
+    list-style: none;
+}
+
+.guide-contents a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 8px;
+    color: #332719;
+    border-radius: 8px;
+    line-height: 1.3;
+    text-underline-offset: 3px;
+}
+
+.guide-contents a:hover {
+    background: var(--guide-contents-highlight);
+}
+
+.guide-contents a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.box h2[id] {
+    scroll-margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+    .guide-contents ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .guide-contents a {
+        font-size: 14px;
+        overflow-wrap: anywhere;
     }
 }

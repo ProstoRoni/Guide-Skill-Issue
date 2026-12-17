@@ -1,54 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--   Code by: ProstoRoni   -->
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SUPER PROJECT</title>
+    <title>Skill Issue — гайды по HTML и CSS</title>
     <link rel="stylesheet" href="swag.css">
 </head>
 <body>
-    <header class="header">
-        <div class="header__item">
-            <h1 class="zagolovok">SKILL ISSUE</h1>
-            <div class="navigation">
-                <p class="navigation__item">CSS</p>
-                <p>HTML</p>
-                <p>TEST</p>
-            </div>
-        </div>
-    </header>
-    <div class="cards">
-        <div class="card-1 card">
-            <!-- Обертка для текста (слева) -->
-            <div class="card-content">
-                <h1 class="card-title">HTML</h1>
-                <p class="card-text">Краткий курс по HTML</p>
-            </div>
-            <!-- Кнопка (справа) -->
-            <button onclick="window.location.href='./html/guide-html.html';" class="card-btn">Посмотреть гайд</button>
-        </div>
+    <main class="layout">
+        <header class="hero">
+            <h1>Skill Issue</h1>
+            <p>Собери свою первую веб-страницу с нуля. Разберись в HTML и CSS на простых примерах, а затем проверь себя в тесте из 10 вопросов.</p>
+        </header>
 
-        <div class="card-2 card">
-            <div class="card-content">
-                <h1 class="card-title">CSS</h1>
-                <p class="card-text">Краткий курс по CSS</p>
-            </div>
-            <button onclick="window.location.href='./css/guide-css.html';" class="card-btn">Посмотреть гайд</button>
-        </div>
-
-        <div class="card-3 card">
-            <div class="card-content">
-                <h1 class="card-title">TEST</h1>
-                <p class="card-text">Итоговый проверочный тест</p>
-            </div>
-            <button onclick="window.location.href='./test/TEST-PAGES.html';" class="card-btn" >Пройти тест</button>
-        </div>
-    </div>
+        <nav class="sections" aria-label="Гайды и тест">
+            <a class="course course-html" href="html/guide-html.html">
+                <div class="course-copy">
+                    <h2>HTML</h2>
+                    <p>Собери первую страницу из заголовков, ссылок и картинок.</p>
+                </div>
+                <span class="course-action">Открыть гайд <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="course course-css" href="css/guide-css.html">
+                <div class="course-copy">
+                    <h2>CSS</h2>
+                    <p>Оформи страницу и настрой отступы, шрифты и расположение блоков.</p>
+                </div>
+                <span class="course-action">Открыть гайд <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="course course-test" href="test/TEST-PAGES.html">
+                <div class="course-copy">
+                    <h2>Тест</h2>
+                    <p>Ответь на 10 вопросов по HTML и CSS и разбери ошибки.</p>
+                </div>
+                <span class="course-action">Пройти тест <span aria-hidden="true">→</span></span>
+            </a>
+        </nav>
+    </main>
 </body>
 </html>
-<!-- Цвета:
-#27323E
-#4B5D70
-#778CA4
-#A3B5C7
-#D5DBE2 -->

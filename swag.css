@@ -3,224 +3,127 @@
    █▀█ █▀█ █▀█ █▀▀ ▀█▀ █▀█ █▀█ █▀█ █▄ █ █
    █▀▀ █▀▄ █▄█ ▀▀█  █  █▄█ █▀▄ █▄█ █ ▀█ █`);
 
-Цвета:
-#27323E
-#4B5D70
-#778CA4
-#A3B5C7
-#D5DBE2
-#F3F6F9
 */
+:root {
+    --ink: #332719;
+    --muted: #564837;
+    --gold: #FFD675;
+    --page: #FFF9ED;
+    --gutter: clamp(16px, 5vw, 52px);
+}
 
 * {
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 1000;
+    box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background-image: url(https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%28Windows_XP%29.png);
-    background-size: cover;
-    background-attachment: fixed; /* Чтобы фон не уезжал при скролле */
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.5 Arial, Helvetica, sans-serif;
 }
 
-/* --- Шапка (оставил почти как у вас) --- */
-.header {
-    height: 200px;
-    background-color: #27323E;
-    border-bottom: 2px solid black;
-    color: aliceblue;
+.layout {
+    width: min(100%, 1160px);
+    margin-inline: auto;
+    padding: clamp(18px, 5vw, 56px) var(--gutter);
+}
+
+.hero {
+    padding: clamp(28px, 6vw, 64px) var(--gutter);
+    text-align: center;
+    border-radius: 24px;
+    background: var(--ink);
+    color: var(--page);
+}
+
+.hero h1 {
+    margin: 0;
+    color: var(--gold);
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: .96;
+    letter-spacing: -.055em;
+}
+
+.hero p {
+    max-width: 40ch;
+    margin: 16px auto 0;
+    font-size: clamp(17px, 2.2vw, 22px);
+}
+
+.sections {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.course {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-}
-.header__item{
-
-}
-
-.zagolovok {
-    margin: 0;
+    align-items: center;
+    gap: 14px;
+    padding: clamp(18px, 3vw, 28px) var(--gutter);
     text-align: center;
-    font-size: 40px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--fill);
+    color: var(--ink);
+    text-decoration: none;
 }
 
-p{
-    margin-top: 10px;
+.course-html {
+    --border: #E5AF9E;
+    --fill: #FEEAE1;
+    --accent: #8C3926;
 }
 
-.navigation {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 0px;
-    font-size: 20px;
+.course-css {
+    --border: #ABC3DA;
+    --fill: #E6F1FB;
+    --accent: #234D75;
+}
+
+.course-test {
+    --border: #E1BF66;
+    --fill: #FFF0BB;
+    --accent: #6D4A09;
+}
+
+.course:hover {
+    border-color: var(--accent);
+}
+
+.course:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.course h2 {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.course p {
     margin: 0;
+    color: var(--muted);
 }
 
-/* --- Карточки (ваша структура) --- */
-.cards {
-
-}
-
-/* Общий класс для всех карточек, чтобы не дублировать код */
-.card {
-    height: 400px;
-    width: 100vw;
-    border-bottom: solid black;
-    padding: 60px 100px; /* Отступы внутри карточки, чтобы текст не прилипал к краям */
-    box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
-
-    /* ВОТ ГЛАВНОЕ: выстраиваем контент и кнопку в ряд */
+.course-action {
     display: flex;
-    justify-content: space-between; /* Текст налево, кнопка направо */
-    align-items: center; /* Выравниваем по центру по вертикали */
-}
-
-/* Цвета ваших карточек */
-.card-1 { background-color: #4B5D70; }
-.card-2 { background-color: #A3B5C7; }
-.card-3 { background-color: #D5DBE2; }
-
-/* --- Внутренности карточки (как на 1 фото) --- */
-.card-content {
-    display: flex;
-    flex-direction: column; /* Заголовок над текстом */
-    gap: 10px; /* Отступ между заголовком и текстом */
-    padding-left: 50px;
-
-}
-
-.card-title {
-    margin: 0;
-    font-size: 65px; /* Размер заголовка */
-}
-
-.card-text {
-    margin: 0;
-    font-size: 18px;
-    font-weight: normal; /* Текст лучше сделать чуть тоньше заголовка */
-}
-
-/* --- Кнопка --- */
-.card-btn {
-    padding: 15px 30px;
-    font-size: 28px;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--accent);
     font-weight: bold;
-    background-color: #27323E; /* Цвет как у шапки */
-    color: white;
-    border: 2px solid black;
-    cursor: pointer;
-    transition: 0.3s;
 }
 
-.card-btn:hover {
-    background-color: #4B5D70; /* Меняет цвет при наведении */
-}
-
-.card-title{
-
-}
-
-
-/* --- 1. Планшеты и небольшие ноутбуки (до 1024px) --- */
-@media (max-width: 1024px) {
-    .card {
-        padding: 40px 60px; /* Уменьшаем отступы */
-    }
-
-    .card-title {
-        font-size: 50px;
-    }
-
-    .card-btn {
-        font-size: 22px;
-        padding: 12px 25px;
-    }
-}
-
-/* --- 2. Стандартные телефоны (до 768px, например iPhone 14, Samsung Galaxy) --- */
-@media (max-width: 768px) {
-    /* Шапка */
-    .header {
-        height: auto;
-        padding: 30px 20px;
-    }
-
-    .zagolovok {
-        font-size: 28px;
-    }
-
-    .navigation {
-        font-size: 16px;
-        gap: 20px;
-    }
-
-    /* Карточки */
-    .card {
-        height: auto; /* Убираем фиксированную высоту, чтобы контент не обрезался */
-        width: 100%; /* Убираем 100vw, чтобы избежать горизонтального скролла */
-        min-height: 300px;
-        padding: 30px 20px;
-
-        /* МЕНЯЕМ НАПРАВЛЕНИЕ: ставим кнопку под текстом */
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start; /* Текст и кнопка прижаты к левому краю */
-        gap: 25px; /* Отступ между текстом и кнопкой */
-    }
-
-    .card-content {
-        padding-left: 0; /* Убираем сдвиг влево */
-    }
-
-    .card-title {
-        font-size: 36px; /* Значительно уменьшаем заголовок */
-    }
-
-    .card-text {
-        font-size: 16px;
-    }
-
-    .card-btn {
-        font-size: 18px;
-        padding: 12px 20px;
-        width: 100%; /* Кнопка растягивается на всю ширину (удобно для пальцев) */
-        text-align: center;
-    }
-}
-
-/* --- 3. Маленькие телефоны (до 480px, например iPhone SE, старые Android) --- */
-@media (max-width: 480px) {
-    .header {
-        padding: 20px 15px;
-    }
-
-    .zagolovok {
-        font-size: 22px;
-    }
-
-    .navigation {
-        font-size: 14px;
-        gap: 10px;
-        flex-wrap: wrap; /* Если не влезут в строку — перенесутся */
-    }
-
-    .card {
-        padding: 25px 15px;
-        min-height: 250px;
-        gap: 15px;
-    }
-
-    .card-title {
-        font-size: 28px;
-    }
-
-    .card-text {
-        font-size: 14px;
-    }
-
-    .card-btn {
-        font-size: 16px;
-        padding: 10px 15px;
-    }
+.course:hover .course-action {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--page);
 }
